@@ -1,0 +1,61 @@
+name: QueueStorm CI/CD Pipeline
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+    branches: [ "main", "master" ]
+
+jobs:
+  # 1. First, we test the application
+  test:
+    runs-on: ubuntu-latest
+    
+    defaults:
+      run:
+        working-directory: ./queuestorm
+
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Set up Python 3.11
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.11"
+        cache: 'pip' # caching pip dependencies
+        
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+        
+    - name: Run Pytest
+      run: |
+        pytest tests/
+
+  # 2. Once tests pass, we build the Docker container package
+  build-and-package:
+    needs: test
+    runs-on: ubuntu-latest
+    
+    defaults:
+      run:
+        working-directory: ./queuestorm
+
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Build Docker Image
+      run: |
+        echo "Building Docker container for QueueStorm..."
+        docker build -t queuestorm-api:latest .
+        
+    - name: Push to Registry (Optional/Deployment step)
+      run: |
+        echo "Docker container built successfully."
+        # To actually deploy, you would usually push this to DockerHub or GitHub Container Registry (GHCR).
+        # Uncomment and configure the lines below if you want GitHub to push the container online:
+        
+        # echo "${{ secrets.DOCKER_PASSWORD }}" | docker login -u "${{ secrets.DOCKER_USERNAME }}" --password-stdin
+        # docker tag queuestorm-api:latest your-dockerhub-username/queuestorm-api:latest
+        # docker push your-dockerhub-username/queuestorm-api:latest

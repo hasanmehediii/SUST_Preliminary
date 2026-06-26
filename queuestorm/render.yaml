@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: queuestorm-api
+    env: docker
+    plan: free # Change if using a paid plan
+    healthCheckPath: /health
+    envVars:
+      - key: PORT
+        value: 8000

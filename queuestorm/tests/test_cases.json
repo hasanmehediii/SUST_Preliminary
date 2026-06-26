@@ -1,0 +1,65 @@
+[
+    {
+        "ticket_id": "T-001",
+        "channel": "app",
+        "locale": "en",
+        "message": "I sent 3000 to wrong number",
+        "expected": "wrong_transfer"
+    },
+    {
+        "ticket_id": "T-002",
+        "channel": "web",
+        "locale": "en",
+        "message": "Payment failed but balance deducted",
+        "expected": "payment_failed"
+    },
+    {
+        "ticket_id": "T-003",
+        "channel": "sms",
+        "locale": "en",
+        "message": "Someone asked for my OTP",
+        "expected": "phishing_or_social_engineering"
+    },
+    {
+        "ticket_id": "T-004",
+        "channel": "app",
+        "locale": "en",
+        "message": "Please refund my transaction",
+        "expected": "refund_request"
+    },
+    {
+        "ticket_id": "T-005",
+        "channel": "app",
+        "locale": "en",
+        "message": "The app crashed",
+        "expected": "other"
+    },
+    {
+        "ticket_id": "T-006",
+        "channel": "app",
+        "locale": "bn",
+        "message": "ভুল নাম্বারে টাকা পাঠিয়েছি",
+        "expected": "wrong_transfer"
+    },
+    {
+        "ticket_id": "T-007",
+        "channel": "sms",
+        "locale": "bn",
+        "message": "ওটিপি চেয়েছে",
+        "expected": "phishing_or_social_engineering"
+    },
+    {
+        "ticket_id": "T-008",
+        "channel": "web",
+        "locale": "bn",
+        "message": "রিফান্ড চাই",
+        "expected": "refund_request"
+    },
+    {
+        "ticket_id": "T-009",
+        "channel": "app",
+        "locale": "bn",
+        "message": "ব্যালেন্স কেটে নিয়েছে",
+        "expected": "payment_failed"
+    }
+]
